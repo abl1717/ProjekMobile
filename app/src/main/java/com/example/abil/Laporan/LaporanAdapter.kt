@@ -7,14 +7,16 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.abil.data.entity.LaporanEntity
 import com.example.abil.databinding.ItemLaporanBinding
 
 class LaporanAdapter(
     private val context: Context,
-    private val messages: List<LaporanModel>
+    private val messages: List<LaporanEntity>
 ) : RecyclerView.Adapter<LaporanAdapter.LaporanViewHolder>() {
 
-    inner class LaporanViewHolder(val binding: ItemLaporanBinding) : RecyclerView.ViewHolder(binding.root)
+    inner class LaporanViewHolder(val binding: ItemLaporanBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LaporanViewHolder {
         val binding = ItemLaporanBinding.inflate(LayoutInflater.from(parent.context), parent, false)

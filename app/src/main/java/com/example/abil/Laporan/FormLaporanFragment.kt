@@ -14,13 +14,17 @@ import com.example.abil.databinding.FragmentFormLaporanBinding
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.lifecycleScope
+import com.example.abil.data.AppDatabase
+import com.example.abil.data.entity.LaporanEntity
+import kotlinx.coroutines.launch
 
 class FormLaporanFragment : Fragment() {
     private var _binding: FragmentFormLaporanBinding? = null
     private val binding get() = _binding!!
 
     private var imageUriLokal: String = ""
+    private lateinit var db: AppDatabase
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
@@ -40,7 +44,7 @@ class FormLaporanFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+        db = AppDatabase.getInstance(requireContext())
 
         binding.cardFoto.setOnClickListener {
             pickImage.launch("image/*")
@@ -58,35 +62,45 @@ class FormLaporanFragment : Fragment() {
                 ).show()
                 return@setOnClickListener
             }
+            binding.btnKirim.isEnabled = false
 
             val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
             val currentDate = sdf.format(Date())
             val finalImageUrl =
                 if (imageUriLokal.isNotEmpty()) imageUriLokal else "https://i.pravatar.cc/150?img=99"
 
-            // 1. Bungkus data ke dalam Bundle
-            val bundle = Bundle().apply {
-                putString("judul", judul)
-                putString("desc", desc)
-                putString("avatarUrl", finalImageUrl)
-                putString("date", currentDate)
+            val laporanBaru = LaporanEntity(
+                judul = judul,
+                messageText = desc,
+                avatarUrl = finalImageUrl,
+                date = currentDate
+            )
+
+            // Simpan ke Room Database menggunakan Coroutine
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    db.laporanDao().insertLaporan(laporanBaru)
+                    Toast.makeText(requireContext(), "Laporan Berhasil Dibuat!", Toast.LENGTH_SHORT)
+                        .show()
+
+                    // Reset Form
+                    binding.edtJudul.text?.clear()
+                    binding.edtDeskripsi.text?.clear()
+                    binding.imgPreview.setImageDrawable(null)
+                    binding.layoutPlaceholderFoto.visibility = View.VISIBLE
+                    imageUriLokal = ""
+
+                    // Pindah tab ke Daftar Laporan
+                    val viewPager =
+                        requireActivity().findViewById<ViewPager2>(R.id.viewPagerLaporan)
+                    viewPager.currentItem = 0
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Gagal menyimpan laporan", Toast.LENGTH_SHORT)
+                        .show()
+                } finally {
+                    binding.btnKirim.isEnabled = true
+                }
             }
-
-            // 2. Kirim data ke ListLaporanFragment menggunakan Fragment Result
-            setFragmentResult("requestLaporanBaru", bundle)
-
-            Toast.makeText(requireContext(), "Laporan Berhasil Dibuat!", Toast.LENGTH_SHORT).show()
-
-            // Reset UI form
-            binding.edtJudul.text?.clear()
-            binding.edtDeskripsi.text?.clear()
-            binding.imgPreview.setImageDrawable(null)
-            binding.layoutPlaceholderFoto.visibility = View.VISIBLE
-            imageUriLokal = ""
-
-            // Pindah tab ke Daftar Laporan
-            val viewPager = requireActivity().findViewById<ViewPager2>(R.id.viewPagerLaporan)
-            viewPager.currentItem = 0
         }
     }
 }
