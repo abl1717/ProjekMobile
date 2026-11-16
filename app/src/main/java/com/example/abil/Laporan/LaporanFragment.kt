@@ -32,7 +32,6 @@ class LaporanFragment : Fragment() {
 
         val appCompatActivity = requireActivity() as AppCompatActivity
         appCompatActivity.setSupportActionBar(binding.toolbar)
-        appCompatActivity.supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         // Setup Adapter
         val tabsAdapter = LaporanTabsAdapter(this)

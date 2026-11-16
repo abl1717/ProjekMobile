@@ -42,7 +42,6 @@ class InformasiFragment : Fragment() {
         appCompatActivity.setSupportActionBar(binding.toolbar)
         appCompatActivity.supportActionBar?.apply {
             title = "Papan Informasi"
-            setDisplayHomeAsUpEnabled(true) // Menyalakan tombol panah kembali (<)
         }
 
         // Urutkan data berdasarkan tanggal terbaru
