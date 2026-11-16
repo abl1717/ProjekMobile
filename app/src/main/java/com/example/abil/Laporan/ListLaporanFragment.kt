@@ -19,7 +19,7 @@ class ListLaporanFragment : Fragment() {
         LaporanModel(
             "Perbaikan Jalan",
             "Jalan di RT 01 RW 01 tidak layak dilalui karena lubang",
-            "https://i.pravatar.cc/150?img=1",
+            "https://share.google/Jdq8QXCCco3IppEf6",
             "2026-10-20"
         ),
         LaporanModel(
