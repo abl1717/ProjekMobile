@@ -1,30 +1,27 @@
 package com.example.abil.Laporan
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
 import com.example.abil.R
+import com.example.abil.data.api.RetrofitClient
 import com.example.abil.databinding.FragmentFormLaporanBinding
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.lifecycle.lifecycleScope
-import com.example.abil.data.AppDatabase
-import com.example.abil.data.entity.LaporanEntity
-import kotlinx.coroutines.launch
 
 class FormLaporanFragment : Fragment() {
     private var _binding: FragmentFormLaporanBinding? = null
     private val binding get() = _binding!!
-
     private var imageUriLokal: String = ""
-    private lateinit var db: AppDatabase
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
@@ -44,7 +41,7 @@ class FormLaporanFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        db = AppDatabase.getInstance(requireContext())
+        super.onViewCreated(view, savedInstanceState)
 
         binding.cardFoto.setOnClickListener {
             pickImage.launch("image/*")
@@ -54,7 +51,7 @@ class FormLaporanFragment : Fragment() {
             val judul = binding.edtJudul.text.toString().trim()
             val desc = binding.edtDeskripsi.text.toString().trim()
 
-            if (judul.isEmpty() || desc.isEmpty()) {
+            if (judul.isBlank() || desc.isBlank()) {
                 Toast.makeText(
                     requireContext(),
                     "Judul dan Deskripsi tidak boleh kosong",
@@ -62,45 +59,71 @@ class FormLaporanFragment : Fragment() {
                 ).show()
                 return@setOnClickListener
             }
-            binding.btnKirim.isEnabled = false
 
             val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
             val currentDate = sdf.format(Date())
             val finalImageUrl =
                 if (imageUriLokal.isNotEmpty()) imageUriLokal else "https://i.pravatar.cc/150?img=99"
 
-            val laporanBaru = LaporanEntity(
-                judul = judul,
-                messageText = desc,
-                avatarUrl = finalImageUrl,
-                date = currentDate
+            val data = mapOf(
+                "judul" to judul,
+                "messageText" to desc,
+                "avatarUrl" to finalImageUrl,
+                "date" to currentDate,
+                "status" to "Diterima",
+                "dukungan" to 0,
+                "isVoted" to false
             )
 
-            // Simpan ke Room Database menggunakan Coroutine
+            binding.btnKirim.isEnabled = false
+
             viewLifecycleOwner.lifecycleScope.launch {
                 try {
-                    db.laporanDao().insertLaporan(laporanBaru)
-                    Toast.makeText(requireContext(), "Laporan Berhasil Dibuat!", Toast.LENGTH_SHORT)
-                        .show()
+                    val response = RetrofitClient.service.addLaporan(
+                        RetrofitClient.API_KEY,
+                        data
+                    )
+                    if (_binding == null) return@launch
 
-                    // Reset Form
-                    binding.edtJudul.text?.clear()
-                    binding.edtDeskripsi.text?.clear()
-                    binding.imgPreview.setImageDrawable(null)
-                    binding.layoutPlaceholderFoto.visibility = View.VISIBLE
-                    imageUriLokal = ""
+                    if (response.isSuccessful) {
+                        Toast.makeText(
+                            requireContext(),
+                            "Laporan berhasil dikirim!",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                    // Pindah tab ke Daftar Laporan
-                    val viewPager =
-                        requireActivity().findViewById<ViewPager2>(R.id.viewPagerLaporan)
-                    viewPager.currentItem = 0
+                        // Reset Form
+                        binding.edtJudul.text?.clear()
+                        binding.edtDeskripsi.text?.clear()
+                        binding.imgPreview.setImageDrawable(null)
+                        binding.layoutPlaceholderFoto.visibility = View.VISIBLE
+                        imageUriLokal = ""
+
+                        // Pindah ke Tab Daftar Laporan
+                        val viewPager =
+                            requireActivity().findViewById<ViewPager2>(R.id.viewPagerLaporan)
+                        viewPager.currentItem = 0
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "Gagal: ${response.code()}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 } catch (e: Exception) {
-                    Toast.makeText(requireContext(), "Gagal menyimpan laporan", Toast.LENGTH_SHORT)
-                        .show()
-                } finally {
+                    if (_binding != null) {
+                        Toast.makeText(requireContext(), "Koneksi gagal", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                if (_binding != null) {
                     binding.btnKirim.isEnabled = true
                 }
             }
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

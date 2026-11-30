@@ -86,13 +86,13 @@
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#E0E0E0"
+            android:backgroundTint="@color/heritageGreen"
             android:text="Vote"
-            android:textColor="#2B2D42"
+            android:textColor="@color/softLight"
             android:textStyle="bold"
             app:cornerRadius="20dp"
             app:icon="@drawable/ic_add"
-            app:iconTint="#2B2D42"
+            app:iconTint="@color/softLight"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 

@@ -2,18 +2,24 @@ package com.example.abil.Laporan
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.abil.data.entity.LaporanEntity
+import com.example.abil.R
+import com.example.abil.data.model.Laporan
 import com.example.abil.databinding.ItemLaporanBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class LaporanAdapter(
     private val context: Context,
-    private val messages: List<LaporanEntity>
+    private val onVoteClick: (Laporan) -> Unit
 ) : RecyclerView.Adapter<LaporanAdapter.LaporanViewHolder>() {
+
+    private val items = mutableListOf<Laporan>()
 
     inner class LaporanViewHolder(val binding: ItemLaporanBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -24,19 +30,32 @@ class LaporanAdapter(
     }
 
     override fun onBindViewHolder(holder: LaporanViewHolder, position: Int) {
-        val data = messages[position]
+        val data = items[position]
 
-        // Set Data Teks
         holder.binding.txtJudul.text = data.judul
         holder.binding.txtStatus.text = data.status
         holder.binding.txtDukungan.text = "${data.dukungan} Dukungan"
 
-        // Muat Gambar
         Glide.with(context)
             .load(data.avatarUrl)
             .into(holder.binding.imgLapor)
 
-        // Aksi Klik Seluruh Kartu (Ke Detail)
+        val btnVote = holder.binding.btnVote
+        if (data.isVoted) {
+            btnVote.isEnabled = false
+            btnVote.text = "Didukung"
+            btnVote.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#BDBDBD"))
+            btnVote.setTextColor(Color.parseColor("#616161"))
+            btnVote.iconTint = ColorStateList.valueOf(Color.parseColor("#616161"))
+        } else {
+            btnVote.isEnabled = true
+            btnVote.text = "Vote"
+            val greenColor = ContextCompat.getColor(context, R.color.heritageGreen)
+            btnVote.backgroundTintList = ColorStateList.valueOf(greenColor)
+            btnVote.setTextColor(Color.WHITE)
+            btnVote.iconTint = ColorStateList.valueOf(Color.WHITE)
+        }
+
         holder.binding.root.setOnClickListener {
             val intent = Intent(context, LaporanActivity::class.java)
             intent.putExtra("JUDUL", data.judul)
@@ -44,12 +63,25 @@ class LaporanAdapter(
             context.startActivity(intent)
         }
 
-        // Aksi Klik Tombol Vote
-        holder.binding.btnVote.setOnClickListener {
-            Toast.makeText(context, "Anda mem-vote: ${data.judul}", Toast.LENGTH_SHORT).show()
-            // Logika simpan vote ke database nantinya diletakkan di sini
+        btnVote.setOnClickListener {
+            if (!data.isVoted) {
+                MaterialAlertDialogBuilder(context)
+                    .setTitle("Konfirmasi Dukungan")
+                    .setMessage("Yakin ingin memberi dukungan untuk \"${data.judul}\"? Vote hanya dapat dilakukan 1 kali dan tidak dapat dibatalkan.")
+                    .setPositiveButton("Ya, Dukung") { _, _ ->
+                        onVoteClick(data)
+                    }
+                    .setNegativeButton("Batal", null)
+                    .show()
+            }
         }
     }
 
-    override fun getItemCount(): Int = messages.size
+    override fun getItemCount(): Int = items.size
+
+    fun updateLaporan(newLaporan: List<Laporan>) {
+        items.clear()
+        items.addAll(newLaporan)
+        notifyDataSetChanged()
+    }
 }

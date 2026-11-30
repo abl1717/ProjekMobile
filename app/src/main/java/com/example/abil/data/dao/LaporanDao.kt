@@ -16,4 +16,7 @@ interface LaporanDao {
 
     @Delete
     suspend fun deleteLaporan(laporan: LaporanEntity)
+
+    @Query("UPDATE tabel_laporan SET dukungan = dukungan + 1, isVoted = 1 WHERE id = :laporanId")
+    suspend fun voteLaporan(laporanId: Int)
 }

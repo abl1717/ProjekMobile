@@ -97,9 +97,9 @@ class HomeFragment : Fragment() {
             pindahFragment(InformasiFragment(), R.id.btnInfoRound)
         }
 
-        // Tombol Vote (Biarkan kosong sementara)
+        // Tombol Navigasi Vote -> Buka halaman Semua Laporan
         binding.btnVoteRound.setOnClickListener {
-            // TODO: Logika Vote
+            pindahFragment(LaporanFragment(), R.id.btnVoteRound)
         }
     }
 

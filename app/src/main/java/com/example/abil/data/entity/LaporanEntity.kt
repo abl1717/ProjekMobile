@@ -1,5 +1,6 @@
 package com.example.abil.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -12,5 +13,7 @@ data class LaporanEntity(
     val avatarUrl: String,
     val date: String,
     val status: String = "Diterima",
-    val dukungan: Int = 0
+    val dukungan: Int = 0,
+    @ColumnInfo(defaultValue = "0")
+    val isVoted: Boolean = false
 )
