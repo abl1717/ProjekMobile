@@ -25,9 +25,34 @@ class FormLaporanFragment : Fragment() {
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
-            imageUriLokal = uri.toString()
-            Glide.with(this).load(uri).into(binding.imgPreview)
-            binding.layoutPlaceholderFoto.visibility = View.GONE
+            val pathLokal = simpanFotoKeInternal(uri)
+            if (pathLokal != null) {
+                imageUriLokal = pathLokal
+                Glide.with(this)
+                    .load(java.io.File(pathLokal))
+                    .into(binding.imgPreview)
+                binding.layoutPlaceholderFoto.visibility = View.GONE
+            } else {
+                Toast.makeText(requireContext(), "Gagal memproses foto", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun simpanFotoKeInternal(uri: android.net.Uri): String? {
+        return try {
+            val inputStream = requireContext().contentResolver.openInputStream(uri) ?: return null
+            val file = java.io.File(
+                requireContext().filesDir,
+                "laporan_${System.currentTimeMillis()}.jpg"
+            )
+            file.outputStream().use { output ->
+                inputStream.copyTo(output)
+            }
+            inputStream.close()
+            file.absolutePath
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
     }
 

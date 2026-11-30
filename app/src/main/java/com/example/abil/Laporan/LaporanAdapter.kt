@@ -56,10 +56,18 @@ class LaporanAdapter(
             btnVote.iconTint = ColorStateList.valueOf(Color.WHITE)
         }
 
+        // Aksi Klik Seluruh Kartu (Ke Detail)
         holder.binding.root.setOnClickListener {
-            val intent = Intent(context, LaporanActivity::class.java)
-            intent.putExtra("JUDUL", data.judul)
-            intent.putExtra("MESSAGE", data.messageText)
+            val intent = Intent(context, LaporanActivity::class.java).apply {
+                putExtra("ID", data.id)
+                putExtra("JUDUL", data.judul)
+                putExtra("MESSAGE", data.messageText)
+                putExtra("AVATAR_URL", data.avatarUrl)
+                putExtra("DATE", data.date)
+                putExtra("STATUS", data.status)
+                putExtra("DUKUNGAN", data.dukungan)
+                putExtra("IS_VOTED", data.isVoted)
+            }
             context.startActivity(intent)
         }
 
