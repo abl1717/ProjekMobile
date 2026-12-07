@@ -21,6 +21,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import android.os.Handler
+import com.example.abil.Informasi.InformasiData
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
@@ -56,19 +57,7 @@ class HomeFragment : Fragment() {
         startClock()
 
         // 4. Data Dummy Pengumuman (Sama seperti di Halaman Informasi)
-        val dataPengumuman = listOf(
-            InformasiModel(
-                "Undangan Rapat",
-                "Diberitahukan kepada seluruh masyarakat",
-                "2020-10-15"
-            ),
-            InformasiModel("Gotong Royong", "Gotong royong 19 Oktober 2026", "2021-10-19"),
-            InformasiModel(
-                "Pembagian BLT Desa",
-                "Pelaksanaan di Balai Desa pukul 09.00 WIB",
-                "2022-10-25"
-            )
-        ).sortedByDescending { it.date }
+        val dataPengumuman = InformasiData.listInformasi.sortedByDescending { it.date }
 
         // Setup RecyclerView Pengumuman di Home (Horizontal)
         binding.rvPengumumanHome.layoutManager =

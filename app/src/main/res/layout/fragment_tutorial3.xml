@@ -4,59 +4,117 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/warmAmber"
+    android:background="@color/softLight"
     tools:context=".Tutorial.Tutorial3Fragment">
 
-    <ImageView
-        android:id="@+id/imgLogo"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="120dp"
-        android:src="@drawable/suaradesalogo"
+    <!-- Header Gelombang -->
+    <View
+        android:id="@+id/bgWave"
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_header_wave"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Lingkaran Ilustrasi -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardIcon"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="110dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="75dp"
+        app:cardElevation="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="@color/heritageGreen"
+        app:strokeWidth="3dp">
+
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:contentDescription="Ikon Informasi Desa"
+            android:scaleType="fitCenter"
+            android:src="@mipmap/ic_mega3_round" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Badge Langkah -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardStep"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        app:cardBackgroundColor="@color/warmAmber"
+        app:cardCornerRadius="50dp"
+        app:cardElevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardIcon"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plusjakartasans_bold"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:text="3 / 3  •  Informasi Desa"
+            android:textColor="@color/slateDark"
+            android:textSize="12sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Judul -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginHorizontal="28dp"
+        android:layout_marginTop="20dp"
         android:fontFamily="@font/plusjakartasans_bold"
         android:gravity="center"
-        android:text="Tetap terhubung dengan perkembangan desamu"
+        android:text="Tetap Terhubung dengan Kabar Desamu"
         android:textColor="@color/slateDark"
-        android:textSize="20sp"
-        android:textStyle="bold"
+        android:textSize="22sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
+        app:layout_constraintTop_toBottomOf="@id/cardStep" />
 
+    <!-- Deskripsi -->
     <TextView
         android:id="@+id/tvDesc"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="14dp"
         android:fontFamily="@font/plusjakartasans_regular"
         android:gravity="center"
-        android:text="Dapatkan informasi dan pengumuman desa melalui satu aplikasi. Dengan SuaraDesa, warga dapat lebih mudah mengikuti informasi dari Pemerintah Desa dan berpartisipasi membangun desa yang lebih terbuka, responsif, dan sejahtera."
-        android:textColor="@color/slateDark"
+        android:lineSpacingExtra="5dp"
+        android:text="Ikuti pengumuman resmi dan kegiatan desa langsung dalam satu aplikasi. Mari berpartisipasi membangun desa yang lebih terbuka, responsif, dan sejahtera."
+        android:textColor="#555555"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
-    <Button
+    <!-- Tombol Aksi Utama (ID tetap btnLewati agar tidak merusak ViewBinding) -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLewati"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:text="Lewati"
-        android:fontFamily="@font/plusjakartasans_bold"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="28dp"
         android:backgroundTint="@color/heritageGreen"
+        android:fontFamily="@font/plusjakartasans_bold"
+        android:text="Mulai Sekarang"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        app:cornerRadius="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.95"
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

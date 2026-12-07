@@ -1,30 +1,20 @@
 package com.example.abil.Informasi
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.example.abil.R
 import com.example.abil.databinding.FragmentInformasiBinding
 
 class InformasiFragment : Fragment() {
     private var _binding: FragmentInformasiBinding? = null
     private val binding get() = _binding!!
-
-    private val dataListWithDesc = listOf(
-        InformasiModel("Undangan Rapat", "Diberitahukan kepada seluruh masyarakat", "2020-10-15"),
-        InformasiModel("Gotong Royong", "Gotong royong 19 Oktober 2026", "2021-10-19"),
-        InformasiModel(
-            "Pembagian BLT Desa",
-            "Pelaksanaan di Balai Desa pukul 09.00 WIB",
-            "2022-10-25"
-        ),
-        InformasiModel("Posyandu Balita", "Diadakan di Balai RW 03", "2024-10-20")
-    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -45,43 +35,53 @@ class InformasiFragment : Fragment() {
         }
 
         // Urutkan data berdasarkan tanggal terbaru
-        val sortedData = dataListWithDesc.sortedByDescending { it.date }
+        val sortedData = InformasiData.listInformasi.sortedByDescending { it.date }
 
-        // 1. Set Data Highlight (Ambil item pertama/terbaru)
+        // 1. Set Data Highlight (Item terbaru)
         if (sortedData.isNotEmpty()) {
             val highlightData = sortedData.first()
             binding.txtJudulHighlight.text = highlightData.title
             binding.txtTanggalHighlight.text = highlightData.date
 
-            binding.cardHighlight.setOnClickListener {
-                Toast.makeText(
-                    requireContext(),
-                    "Membuka Highlight: ${highlightData.title}",
-                    Toast.LENGTH_SHORT
-                ).show()
+            Glide.with(this)
+                .load(highlightData.imageUrl)
+                .placeholder(R.drawable.suaradesalogo)
+                .error(R.drawable.suaradesalogo)
+                .into(binding.imgHighlight)
+
+            val bukaDetailHighlight = View.OnClickListener {
+                val intent = Intent(requireContext(), DetailInformasiActivity::class.java).apply {
+                    putExtra("TITLE", highlightData.title)
+                    putExtra("DESC", highlightData.desc)
+                    putExtra("DATE", highlightData.date)
+                    putExtra("IMAGE_URL", highlightData.imageUrl)
+                }
+                startActivity(intent)
             }
+
+            binding.cardHighlight.setOnClickListener(bukaDetailHighlight)
+            binding.imgHighlight.setOnClickListener(bukaDetailHighlight)
         }
 
-        // 2. Set Data Info Terkini (Ambil sisa datanya, lompati item pertama)
+        // 2. Set Data Info Terkini (Sisa data setelah highlight)
         val rvData = sortedData.drop(1)
 
-        // Setup RecyclerView secara Horizontal
         binding.rvInfoTerkini.layoutManager = LinearLayoutManager(
             requireContext(),
-            LinearLayoutManager.HORIZONTAL, // Mode scroll menyamping
+            LinearLayoutManager.HORIZONTAL,
             false
         )
         binding.rvInfoTerkini.adapter = InformasiAdapter(requireContext(), rvData)
 
-        // Tombol Lihat Semua
+        // 3. Tombol Lihat Semua -> Buka SemuaInformasiActivity
         binding.txtLihatSemua.setOnClickListener {
-            Toast.makeText(requireContext(), "Buka Halaman Semua Informasi", Toast.LENGTH_SHORT)
-                .show()
+            startActivity(Intent(requireContext(), SemuaInformasiActivity::class.java))
         }
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        binding.rvInfoTerkini.adapter = null
         _binding = null
+        super.onDestroyView()
     }
 }

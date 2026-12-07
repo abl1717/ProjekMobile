@@ -15,28 +15,27 @@
         android:background="@drawable/bg_header_wave"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Sapaan Pengguna -->
+    <!-- Sapaan Pengguna (Tepat di tengah area hijau & berwarna putih) -->
     <TextView
         android:id="@+id/txtUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:fontFamily="sans-serif-medium"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/plusjakartasans_bold"
         android:text="Halo, Abil!"
-        android:textColor="#2B2D42"
+        android:textColor="@android:color/white"
         android:textSize="22sp"
-        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Kartu Hijau Utama -->
+    <!-- Kartu Hijau Utama (marginTop diubah dari 20dp ke 44dp agar tidak menempel ke header) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardDashboard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="44dp"
         app:cardBackgroundColor="#1E5631"
         app:cardCornerRadius="16dp"
         app:cardElevation="4dp"
