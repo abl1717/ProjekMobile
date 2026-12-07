@@ -107,23 +107,41 @@ class LaporanActivity : AppCompatActivity() {
     }
 
     private fun kirimVoteKeSupabase(judul: String) {
+        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+        val nik = sharedPref.getString("nik", "") ?: ""
+
+        if (nik.isEmpty()) {
+            Toast.makeText(
+                this,
+                "Sesi NIK tidak ditemukan, silakan login ulang",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
         binding.btnVoteDetail.isEnabled = false
 
         lifecycleScope.launch {
             try {
-                val dukunganBaru = jumlahDukungan + 1
-                val dataVote = mapOf(
-                    "dukungan" to dukunganBaru,
-                    "isVoted" to true
+                // 1. Simpan vote ke tabel_vote per NIK
+                val bodyVote = mapOf(
+                    "laporan_id" to laporanId,
+                    "nik" to nik
                 )
+                val voteResponse = RetrofitClient.service.addVote(RetrofitClient.API_KEY, bodyVote)
 
-                val response = RetrofitClient.service.voteLaporan(
-                    RetrofitClient.API_KEY,
-                    "eq.$laporanId",
-                    dataVote
-                )
+                if (voteResponse.isSuccessful) {
+                    // 2. Perbarui jumlah dukungan di tabel_laporan
+                    val dukunganBaru = jumlahDukungan + 1
+                    val dataDukungan = mapOf(
+                        "dukungan" to dukunganBaru
+                    )
+                    RetrofitClient.service.voteLaporan(
+                        RetrofitClient.API_KEY,
+                        "eq.$laporanId",
+                        dataDukungan
+                    )
 
-                if (response.isSuccessful) {
                     jumlahDukungan = dukunganBaru
                     sudahVoted = true
                     binding.txtDukungan.text = "$jumlahDukungan Dukungan"
@@ -133,11 +151,19 @@ class LaporanActivity : AppCompatActivity() {
                         "Dukungan untuk \"$judul\" berhasil dicatat!",
                         Toast.LENGTH_SHORT
                     ).show()
+                } else if (voteResponse.code() == 409) {
+                    sudahVoted = true
+                    updateTampilanTombolVote()
+                    Toast.makeText(
+                        this@LaporanActivity,
+                        "Anda sudah mendukung laporan ini",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } else {
                     binding.btnVoteDetail.isEnabled = true
                     Toast.makeText(
                         this@LaporanActivity,
-                        "Gagal vote: ${response.code()}",
+                        "Gagal vote: ${voteResponse.code()}",
                         Toast.LENGTH_SHORT
                     ).show()
                 }

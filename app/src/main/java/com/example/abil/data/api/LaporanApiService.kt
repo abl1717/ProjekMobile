@@ -1,6 +1,7 @@
 package com.example.abil.data.api
 
 import com.example.abil.data.model.Laporan
+import com.example.abil.data.model.Vote
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -32,6 +33,23 @@ interface LaporanApiService {
     suspend fun voteLaporan(
         @Header("apikey") apiKey: String,
         @Query("id") idFilter: String,
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<Unit>
+
+    // Ambil daftar vote khusus milik NIK yang sedang login
+    @Headers("Accept-Profile: mobile")
+    @GET("tabel_vote")
+    suspend fun getUserVotes(
+        @Header("apikey") apiKey: String,
+        @Query("nik") nikFilter: String,
+        @Query("select") columns: String = "*"
+    ): List<Vote>
+
+    // Simpan riwayat vote baru ke tabel_vote
+    @Headers("Content-Profile: mobile")
+    @POST("tabel_vote")
+    suspend fun addVote(
+        @Header("apikey") apiKey: String,
         @Body body: Map<String, @JvmSuppressWildcards Any>
     ): Response<Unit>
 }

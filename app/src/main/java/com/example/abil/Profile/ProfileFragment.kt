@@ -92,16 +92,22 @@ class ProfileFragment : Fragment() {
     }
 
     private fun loadRingkasanAktivitas() {
+        val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
+        val nik = sharedPref.getString("nik", "") ?: ""
+
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val daftarLaporan = RetrofitClient.service.getLaporan(RetrofitClient.API_KEY)
+                val daftarVoteUser = if (nik.isNotEmpty()) {
+                    RetrofitClient.service.getUserVotes(RetrofitClient.API_KEY, "eq.$nik")
+                } else {
+                    emptyList()
+                }
+
                 if (_binding == null) return@launch
 
-                val totalLaporan = daftarLaporan.size
-                val totalDidukung = daftarLaporan.count { it.isVoted }
-
-                binding.txtTotalLaporan.text = totalLaporan.toString()
-                binding.txtTotalVote.text = totalDidukung.toString()
+                binding.txtTotalLaporan.text = daftarLaporan.size.toString()
+                binding.txtTotalVote.text = daftarVoteUser.size.toString()
             } catch (e: Exception) {
                 if (_binding != null) {
                     binding.txtTotalLaporan.text = "-"
