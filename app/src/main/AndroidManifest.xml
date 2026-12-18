@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Izin akses internet -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -13,56 +14,91 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Abil">
+
+        <!-- Halaman Splash Screen -->
         <activity
             android:name=".SplashScreenActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <!-- Activity Utama -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Detail -->
         <activity
             android:name=".DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Login -->
         <activity
             android:name=".LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Halaman Utama Warga -->
         <activity
             android:name=".BaseActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Laporan -->
         <activity
             android:name=".Laporan.LaporanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- WebView -->
         <activity
             android:name=".WebViewActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Tutorial -->
         <activity
             android:name=".TutorialScreenActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Registrasi -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Informasi -->
         <activity
             android:name=".Informasi.DetailInformasiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Informasi.SemuaInformasiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Dashboard Admin -->
+        <activity
+            android:name=".Admin.AdminActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Kelola Informasi Admin -->
+        <activity
+            android:name=".Admin.AdminInformasiActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

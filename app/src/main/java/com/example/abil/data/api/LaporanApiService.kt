@@ -1,9 +1,11 @@
+
 package com.example.abil.data.api
 
 import com.example.abil.data.model.Laporan
 import com.example.abil.data.model.Vote
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Headers
@@ -36,7 +38,24 @@ interface LaporanApiService {
         @Body body: Map<String, @JvmSuppressWildcards Any>
     ): Response<Unit>
 
-    // Ambil daftar vote khusus milik NIK yang sedang login
+    // Mengubah status laporan dari halaman Admin
+    @Headers("Content-Profile: mobile")
+    @PATCH("tabel_laporan")
+    suspend fun updateStatusLaporan(
+        @Header("apikey") apiKey: String,
+        @Query("id") idFilter: String,
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<Unit>
+
+    // Menghapus laporan berdasarkan ID
+    @Headers("Content-Profile: mobile")
+    @DELETE("tabel_laporan")
+    suspend fun hapusLaporan(
+        @Header("apikey") apiKey: String,
+        @Query("id") idFilter: String,
+        @Header("Prefer") prefer: String = "return=representation"
+    ): Response<List<Laporan>>
+
     @Headers("Accept-Profile: mobile")
     @GET("tabel_vote")
     suspend fun getUserVotes(
@@ -45,7 +64,6 @@ interface LaporanApiService {
         @Query("select") columns: String = "*"
     ): List<Vote>
 
-    // Simpan riwayat vote baru ke tabel_vote
     @Headers("Content-Profile: mobile")
     @POST("tabel_vote")
     suspend fun addVote(

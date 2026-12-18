@@ -22,4 +22,11 @@ object RetrofitClient {
             .build()
             .create(UserApiService::class.java)
     }
+    val informasiService: InformasiApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(InformasiApiService::class.java)
+    }
 }

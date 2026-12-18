@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="3dp"
+    app:strokeColor="#E8ECE9"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Foto Informasi -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="190dp">
+
+            <ImageView
+                android:id="@+id/imgItemInformasi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#E8ECE9"
+                android:contentDescription="Foto informasi desa"
+                android:scaleType="centerCrop"
+                android:src="@drawable/suaradesalogo"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_status_orange"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="7dp"
+                android:text="INFORMASI"
+                android:textColor="#7B4B16"
+                android:textSize="10sp"
+                android:textStyle="bold"/>
+
+        </FrameLayout>
+
+        <!-- Konten Informasi -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="17dp">
+
+            <!-- Judul -->
+            <TextView
+                android:id="@+id/tvJudulItemInformasi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plusjakartasans_bold"
+                android:text="Judul Informasi"
+                android:textColor="#2B2D42"
+                android:textSize="16sp"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+
+            <!-- Tanggal -->
+            <TextView
+                android:id="@+id/tvTanggalItemInformasi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#F1F5F2"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="6dp"
+                android:text="18 Desember 2026"
+                android:textColor="#1E5631"
+                android:textSize="10sp"/>
+
+            <!-- Deskripsi -->
+            <TextView
+                android:id="@+id/tvDeskripsiItemInformasi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/plusjakartasans_regular"
+                android:lineSpacingExtra="3dp"
+                android:text="Deskripsi informasi desa."
+                android:textColor="#666666"
+                android:textSize="12sp"
+                android:maxLines="4"
+                android:ellipsize="end"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:background="#EEEEEE"/>
+
+            <!-- Tombol Aksi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditItemInformasi"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Edit Informasi"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    app:backgroundTint="#1E5631"
+                    app:cornerRadius="10dp"
+                    app:icon="@drawable/ic_edit"
+                    app:iconTint="#FFFFFF"
+                    app:iconSize="16dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHapusItemInformasi"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="9dp"
+                    android:layout_weight="1"
+                    android:text="Hapus"
+                    android:textAllCaps="false"
+                    android:textColor="#D64545"
+                    android:textSize="11sp"
+                    app:cornerRadius="10dp"
+                    app:icon="@drawable/ic_delete"
+                    app:iconTint="#D64545"
+                    app:iconSize="16dp"
+                    app:strokeColor="#F0CACA"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

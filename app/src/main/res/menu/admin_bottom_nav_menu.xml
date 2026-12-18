@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/admin_dashboard"
+        android:icon="@drawable/ic_home"
+        android:title="Dashboard" />
+
+    <item
+        android:id="@+id/admin_laporan"
+        android:icon="@drawable/ic_laporan"
+        android:title="Laporan" />
+
+    <item
+        android:id="@+id/admin_informasi"
+        android:icon="@drawable/ic_megaphone"
+        android:title="Informasi" />
+
+    <item
+        android:id="@+id/admin_profil"
+        android:icon="@drawable/ic_profile"
+        android:title="Profil" />
+
+</menu>
